@@ -70,8 +70,8 @@ A CSV with columns `sample_id,patient_uuid` (template in `assets/patient_mapping
 
 ```text
 sample_id,patient_uuid
-TB0001,ca50bdb3-81af-40ce-a525-57ea69728638
-TB0002,4aa99aac-df42-47f0-97da-5de14be48056
+TB0001,ca50bdb3
+TB0002,4aa99aac
 ```
 
 ### 2. External references JSON (`--external_refs`)
@@ -81,7 +81,7 @@ A JSON mapping `sample_id` (or FHIR ID) to server resource IDs:
 ```json
 {
   "TB0001": {
-    "Patient": "ca50bdb3-81af-40ce-a525-57ea69728638"
+    "Patient": "ca50bdb3"
   }
 }
 ```
