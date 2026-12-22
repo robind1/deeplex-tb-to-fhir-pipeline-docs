@@ -22,42 +22,10 @@ The exact versions and configuration used in a run are recorded in
 - **Assay platform**: [Deeplex® Myc-TB](https://www.deeplex.com/deeplex-myc-tb-tuberculosis-drug-resistance-diagnostic-kit/)
 - **Reference genome**: *Mycobacterium tuberculosis* H37Rv
   ([NC_000962.3](https://www.ncbi.nlm.nih.gov/nuccore/NC_000962.3))
-- **Resistance grading**:
-  [WHO Catalogue of mutations in *Mycobacterium tuberculosis* complex, 2nd edition](https://www.who.int/publications/i/item/9789240082410) (WHO, 2023)
 
 ## Changelog
 
 See [CHANGELOG.md](https://github.com/oucru-id/tb-to-fhir-deeplex/blob/2.0.0-dev/CHANGELOG.md).
-
-### v2.0.0
-- Aligned architecture with `oucru-id/tb-to-fhir-full` (`v2.0.2`): `manifest`, `nf-schema@2.5.1`,
-  `nextflow_schema.json`, `assets/schema_input.json`, modular `conf/`, `workflows/`,
-  `subworkflows/local/`, `modules/local/` with `stub:` blocks, executable `bin/` scripts, and
-  BioContainers / Conda profiles.
-- Replaced `pandas`/`openpyxl`/`requests` with pure-stdlib `bin/xlsx_reader.py` and
-  `bin/upload_fhir.py`.
-- Fixed `Sample ID` column detection across sheets (Tab 1 leading row index column), filtered
-  `"uncharact."` placeholders, deduplicated cross-sheet variants, aligned multi-drug pipe-delimited
-  entries (`INH-ETH / fabG1`), and extracted allele frequencies (`81258-6`).
-- Added `--resistance_calling who_and_deeplex` (default) and `who_only`.
-- Added 3-state coverage-gated susceptibility (`Resistant`, `Susceptible`, `Indeterminate`) driven
-  by the `Metrics` sheet, `low coverage` flags, and acceptability grades; marked untargeted
-  `delamanid`, `pretomanid`, and `cycloserine` as `Indeterminate`.
-- Added `region-studied`, structured mixed-infection/spoligotype `lineage`, `Device`, `Provenance`,
-  deterministic `uuid5` `fullUrl`s, dual profiles (`generic` / `satusehat`), HAPI FHIR Validator
-  gating, Nextflow secrets upload, `tools/satusehat/` (`$TBFHIR_HOME`), PHI guard, `pytest` suite,
-  and GitHub Actions CI.
-- Renamed `--results_dir` to `--outdir` and `--mapping_file` to `--patient_mapping`.
-
-### v1.4.2
-- Fixed drug susceptibility panel R or S logic.
-
-### v1.4.1
-- Added sample-to-patient UUID mapping and standalone OAuth token helper script.
-- Added Docker support.
-
-### v1.4.0
-- Dedicated Deeplex Excel-to-FHIR pipeline with custom Deeplex codon change coding.
 
 ## References
 
