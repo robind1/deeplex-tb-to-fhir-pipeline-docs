@@ -4,8 +4,7 @@
 [Genomics Reporting IG 3.0.0](https://hl7.org/fhir/uv/genomics-reporting/STU3/). Select the output
 profile with `--fhir_profile`:
 
-- **`generic`** (default): pure HL7 Genomics Reporting IG 3.0.0 with zero Kemkes-specific content
-  (validates with **0 errors** under HAPI FHIR Validator).
+- **`generic`** (default): pure HL7 Genomics Reporting IG 3.0.0 with zero Kemkes-specific content.
 - **`satusehat`**: adds Indonesian Ministry of Health SATUSEHAT / Kemkes profiles, `genomics` tag,
   and Kemkes codings.
 
@@ -54,7 +53,7 @@ Genomics Reporting profiles are under
 
 ## Drug susceptibility codes
 
-| Drug | Assayed by Deeplex | Deeplex target(s) | Panel component (LOINC) | Medication assessed (SNOMED CT) |
+| Drug | Assay by Deeplex | Deeplex target(s) | Panel component (LOINC) | Medication assessed (SNOMED CT) |
 | --- | --- | --- | --- | --- |
 | Rifampicin | Yes | `rpoB1`, `rpoB2` | `89489-9` | `29175007` |
 | Isoniazid | Yes | `katG`, `ahpC`, `inhA`, `fabG1` | `89488-1` | `81335000` |
