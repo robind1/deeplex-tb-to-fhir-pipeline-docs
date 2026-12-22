@@ -2,21 +2,13 @@
 
 [TBtoFHIR-Deeplex](https://github.com/oucru-id/tb-to-fhir-deeplex) is a Nextflow pipeline for
 converting *Mycobacterium tuberculosis* **Deeplex® Myc-TB** Excel genomic reports into HL7 FHIR R4
-resources (`DiagnosticReport`, genomic `Observation`s, `Device`, and `Provenance`) that conform to
-the [Genomics Reporting IG 3.0.0](https://hl7.org/fhir/uv/genomics-reporting/STU3/). It is the
-targeted-amplicon sibling of [TBtoFHIR](https://github.com/oucru-id/tb-to-fhir-full), sharing the
-same Nextflow DSL2 modular architecture, FHIR terminology, validation, and security model.
+resources that conform to the [Genomics Reporting IG 3.0.0](https://hl7.org/fhir/uv/genomics-reporting/STU3/). It is the
+targeted-amplicon sibling of [TBtoFHIR](https://github.com/oucru-id/tb-to-fhir-full).
 
 ## Key features
 
-- **Zero external Python dependencies**: reads Deeplex `.xlsx` workbooks (`Drug resistance
-  variants`, `Uncharacterised variants`, `Phylo_Syn variants`, and `Metrics`) using a pure Python 3
-  standard-library OpenXML parser, so all Python steps run directly in standard BioContainers
-  (`quay.io/biocontainers/python:3.12.12`) or bare Python ≥ 3.10.
-- **Accurate multi-sheet extraction**: dynamically locates `Sample ID` on every sheet (handling
-  Tab 1's leading row index column), preserves exact laboratory accession IDs, extracts variant
-  allele frequencies (`%`) as LOINC `81258-6`, aligns multi-drug pipe-delimited targets (such as
-  `INH-ETH / fabG1`), deduplicates variants across sheets, and filters non-variant placeholders
+- **Accurate multi-sheet extraction**: dynamically locates `Sample ID` on every sheet, preserves exact laboratory accession IDs, extracts variant
+  allele frequencies (`%`) as LOINC `81258-6`, aligns multi-drug pipe-delimited targets, deduplicates variants across sheets, and filters non-variant placeholders
   (`wt*`, `uncharact.`).
 - **Configurable resistance calling**:
   - `--resistance_calling who_and_deeplex` (default): calls resistance from WHO Catalogue Groups
@@ -33,16 +25,11 @@ same Nextflow DSL2 modular architecture, FHIR terminology, validation, and secur
 - **Structured lineage & mixed-infection reporting**: parses primary and minor lineage populations,
   percentages, mixed-infection flags, spoligotype (octal / SIT), and sequencing acceptability.
 - **Deeplex FHIR + `DiagnosticReport` only**: does not build clinical `Patient`, `Specimen`,
-  `Encounter`, or `ServiceRequest` resources. By default it outputs PHI-free genomic Bundles
-  (`subject: Patient/<id>-patient`). Optionally, `--patient_mapping` or `--external_refs` links
-  samples to pre-existing server `Patient/<uuid>` resources to emit FHIR `transaction` Bundles.
+  `Encounter`, or `ServiceRequest` resources. 
 - **Two FHIR profiles**:
   - `generic` (default): plain HL7 Genomics Reporting IG 3.0.0.
   - `satusehat`: adds Indonesian Ministry of Health SATUSEHAT / Kemkes profiles, `genomics` tag,
-    and Kemkes codings (`SP000478`–`SP000481`, `SP000800`, `48005-3`, `TB-SO`, `OV000435`).
-- **Built-in HL7 FHIR validation & secret-gated upload**: validates bundles offline with pinned
-  HAPI `validator_cli.jar` (`6.5.26`) against `hl7.fhir.uv.genomics-reporting#3.0.0` and project
-  CodeSystems, and uploads only validated linked bundles using Nextflow secrets.
+    and codings (`SP000478`–`SP000481`, `SP000800`, `48005-3`, `TB-SO`, `OV000435`).
 
 ## What a run produces
 
