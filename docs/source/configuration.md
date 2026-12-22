@@ -17,7 +17,7 @@ process runs.
 | `--fhir_profile` | `generic` | `generic` (IG 3.0.0) or `satusehat` (Kemkes; see [FHIR standards](FHIR.md)) |
 | `--patient_mapping` | | CSV (`sample_id,patient_uuid`) to build linked `transaction` Bundles |
 | `--performer_org_id` | | Performing laboratory Organization ID on `DiagnosticReport` and `Observation`s |
-| `--skip_fhir_validation` | `false` | Skip the HL7 FHIR validator |
+| `--skip_fhir_validation` | `true` | Skip the HL7 FHIR validator |
 
 ## All parameters
 
