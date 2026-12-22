@@ -47,11 +47,3 @@ acceptability grade (`+++` ≥ 3%, `++` ≥ 10%, `+` ≥ 80%).
 `rplC` and `rrl` are omitted from the built-in NCBI GeneID map (matching `tb-to-fhir-full`) and are
 emitted as text-only in `48018-6` (`Gene studied [ID]`). Add verified NCBI GeneIDs to
 `data/gene_ncbi_map.tsv` or pass a custom TSV via `--gene_map`.
-
-## Offline validation of the `satusehat` profile
-
-The `satusehat` profile declares the legacy HL7 Genomics Reporting v2 profile URL (`genomics-report`)
-and Kemkes StructureDefinitions to match SATUSEHAT expectations. When HAPI FHIR Validator runs
-against IG 3.0.0 offline, slicing checks on `genomics-report` emit errors that do not occur under
-`generic`. For that reason `--fail_on_validation_error` defaults to `true` for `generic` and
-`false` for `satusehat`.
